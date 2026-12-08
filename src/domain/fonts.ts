@@ -1,3 +1,4 @@
+import { http } from '@/api/http'
 import type { FontSummary } from './types'
 
 export const FONT_CATALOGUE: string[] = [
@@ -52,9 +53,7 @@ export function searchFonts(query: string, limit = 20): FontSummary[] {
 const loaded = new Map<string, Promise<boolean>>()
 
 async function toDataUrl(url: string): Promise<string> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`Font request failed (${response.status})`)
-  const blob = await response.blob()
+  const blob = await http(url, { responseType: 'blob' })
   return await new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
@@ -72,9 +71,7 @@ export function loadGoogleFont(family: string): Promise<boolean> {
     pending = (async () => {
       try {
         const href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(name).replaceAll('%20', '+')}:wght@400;700&display=swap`
-        const response = await fetch(href)
-        if (!response.ok) return false
-        let css = await response.text()
+        let css = await http(href, { responseType: 'text' })
 
         const urls = [
           ...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map((match) => match[1]!)),

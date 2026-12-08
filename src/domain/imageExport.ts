@@ -1,3 +1,5 @@
+import { http } from '@/api/http'
+
 export type ExportFormat = 'png' | 'webp' | 'jpeg' | 'svg'
 
 interface ExportOptions {
@@ -22,20 +24,15 @@ const dataUrlCache = new Map<string, Promise<string>>()
 function toDataUrl(url: string): Promise<string> {
   let pending = dataUrlCache.get(url)
   if (!pending) {
-    pending = fetch(url)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Request failed (${response.status})`)
-        return response.blob()
-      })
-      .then(
-        (blob) =>
-          new Promise<string>((resolve, reject) => {
-            const reader = new FileReader()
-            reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
-            reader.onerror = () => reject(reader.error)
-            reader.readAsDataURL(blob)
-          }),
-      )
+    pending = http(url, { responseType: 'blob' }).then(
+      (blob) =>
+        new Promise<string>((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
+          reader.onerror = () => reject(reader.error)
+          reader.readAsDataURL(blob)
+        }),
+    )
     dataUrlCache.set(url, pending)
     pending.catch(() => dataUrlCache.delete(url))
   }

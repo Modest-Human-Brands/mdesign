@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NotForm } from 'notform'
+import { Form } from 'notform'
 import { computed, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -48,9 +48,9 @@ async function next() {
   >
     <p v-if="!wizard.schema" class="text-sm text-light-400" role="status">Pick a template first.</p>
 
-    <NotForm v-else :form="wizard.form" @submit.prevent>
+    <Form v-else :form="wizard.form" @submit.prevent>
       <SchemaFields :schema="wizard.schema" />
-    </NotForm>
+    </Form>
 
     <template #note>{{ note }}</template>
     <template #actions>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NotArrayField, NotField } from 'notform'
+import { ArrayField, Field } from 'notform'
 import { computed } from 'vue'
 
 import type { JsonSchema } from '@/domain/types'
@@ -132,7 +132,7 @@ function noun(schema: JsonSchema, key: string): string {
     >
       <div v-if="block.kind === 'fields'" class="grid grid-cols-2 gap-3">
         <template v-for="[key, child] in block.entries" :key="key">
-          <NotField v-slot="{ errors, events }" :path="dotted([...base, key])">
+          <Field v-slot="{ errors, events }" :path="dotted([...base, key])">
             <DecorPicker
               v-if="child['x-widget'] === 'decor' || child['x-widget'] === 'image'"
               :model-value="text([...base, key])"
@@ -212,7 +212,7 @@ function noun(schema: JsonSchema, key: string): string {
               @change="events.onChange"
               @input="events.onInput"
             />
-          </NotField>
+          </Field>
         </template>
       </div>
 
@@ -223,7 +223,7 @@ function noun(schema: JsonSchema, key: string): string {
         <SchemaFields :schema="block.schema" :path="[...base, block.key]" />
       </section>
 
-      <NotArrayField
+      <ArrayField
         v-else
         v-slot="{ items, append, remove, errors: listErrors }"
         :path="dotted([...base, block.key])"
@@ -248,7 +248,7 @@ function noun(schema: JsonSchema, key: string): string {
                 Remove {{ noun(block.schema, block.key).toLowerCase() }} {{ item.index + 1 }}
               </button>
             </div>
-            <NotField v-else v-slot="{ errors, events }" :path="item.path">
+            <Field v-else v-slot="{ errors, events }" :path="item.path">
               <div class="flex items-end gap-2">
                 <UiTextField
                   class="flex-1"
@@ -271,7 +271,7 @@ function noun(schema: JsonSchema, key: string): string {
                   Remove
                 </button>
               </div>
-            </NotField>
+            </Field>
           </template>
 
           <p v-if="listErrors[0]" class="text-xs text-alert-400" role="alert">
@@ -282,7 +282,7 @@ function noun(schema: JsonSchema, key: string): string {
             Add {{ noun(block.schema, block.key).toLowerCase() }}
           </UiAddButton>
         </section>
-      </NotArrayField>
+      </ArrayField>
     </template>
   </div>
 </template>

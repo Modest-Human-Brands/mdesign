@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useStorage } from '@vueuse/core'
-import { useNotForm } from 'notform'
+import { useForm } from 'notform'
 
 import { loadGoogleFont } from '@/domain/fonts'
 import { buildFormSchema, emptyFormSchema, validateForm } from '@/domain/formSchema'
@@ -73,13 +73,13 @@ export const useDesignWizardStore = defineStore('designWizard', () => {
     schema.value ? buildFormSchema(schema.value) : emptyFormSchema,
   )
 
-  const form = useNotForm({
+  const form = useForm({
     schema: () => formSchema.value,
     initialValues: initialTemplate ? initialValues(initialTemplate, saved?.values) : {},
   })
   const values = form.values as Values
 
-  const organizationForm = useNotForm({
+  const organizationForm = useForm({
     schema: organizationFormSchema,
     initialValues: loadOrganization(),
   })
