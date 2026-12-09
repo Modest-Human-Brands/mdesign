@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.1.2
+
+[compare changes](https://github.com/Modest-Human-Brands/mdesign/compare/v0.1.1...v0.1.2)
+
+### 🚀 Enhancements
+
+- Update TODO list, enhance index.html with icons and meta tags, and add logo and default images ([f39d1e4](https://github.com/Modest-Human-Brands/mdesign/commit/f39d1e4))
+
+### 🏡 Chore
+
+- Update dependencies and refactor form handling ([799bd76](https://github.com/Modest-Human-Brands/mdesign/commit/799bd76))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.1.1
 
 [compare changes](https://github.com/Modest-Human-Brands/mdesign/compare/v0.1.0...v0.1.1)
